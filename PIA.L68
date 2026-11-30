@@ -1,0 +1,32 @@
+00000000 Starting Address
+Assembler used: EASy68K Editor/Assembler v5.16.01
+Created On: 11/25/2026 4:27:37 PM
+
+00000000                             1      ORG    0
+00000000                             2  START:                  
+00000000                             3  
+00000000= 00000000 00000008          4          DC.L    0,8
+00000008  43F8 4000                  5          lEA     $4000,A1
+0000000C  137C 0000 0004             6          Move.B  #00,$4(A1)
+00000012  137C 00F0 0000             7          Move.B  #$F0,00(A1)
+00000018  137C 0004 0004             8          Move.B  #$04,$4(A1)
+0000001E  137C 0000 000C             9          Move.B  #00,$C(A1)
+00000024  137C 0000 0008            10          Move.B  #00,8(A1)
+0000002A  137C 0004 000C            11          Move.B  #04,$C(A1)
+00000030                            12      
+00000030  1229 0008                 13  LOOP    Move.B  $8(A1),D1
+00000034  E909                      14          LSL.B #4,D1
+00000036  1341 0000                 15          Move.B D1,$00(A1)    
+0000003A  60F4                      16          BRA LOOP
+0000003C                            17      
+0000003C                            18          END    START        
+
+No errors detected
+No warnings generated
+
+
+SYMBOL TABLE INFORMATION
+Symbol-name         Value
+-------------------------
+LOOP                30
+START               0
